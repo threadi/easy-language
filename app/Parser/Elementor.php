@@ -398,8 +398,16 @@ class Elementor extends Parser_Base implements Parser {
 	 * @return void
 	 */
 	public function update_object( Objects $post_object ): void {
+		// get the object ID.
+		$object_id = $post_object->get_id();
+
+		// bail if no ID is given.
+		if ( $object_id <= 0 ) {
+			return;
+		}
+
 		// remove the element cache of Elementor so the changed texts are used in the frontend.
-		delete_post_meta( $post_object->get_id(), '_elementor_element_cache' );
+		delete_post_meta( $object_id, '_elementor_element_cache' );
 
 		// bail if the Elementor CSS class is not available.
 		if ( ! class_exists( Post_CSS::class ) ) {
@@ -407,7 +415,7 @@ class Elementor extends Parser_Base implements Parser {
 		}
 
 		// update object-specific css.
-		$post_css = Post_CSS::create( $post_object->get_id() );
+		$post_css = Post_CSS::create( $object_id );
 		$post_css->update();
 	}
 }

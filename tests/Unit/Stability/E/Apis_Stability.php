@@ -131,6 +131,9 @@ class Apis_Stability extends easyLanguageTests {
 	 * @return void
 	 */
 	public function test_capito_validate_keeps_old_token_on_temporary_error(): void {
+		// the token is only validated if capito is the active API.
+		update_option( 'easy_language_api', 'capito' );
+
 		$this->prepare_settings_errors();
 		self::$status = 500;
 		$this->assertSame( 'old-token', Capito::get_instance()->validate_api_key( 'new-token', 'old-token' ) );

@@ -272,12 +272,20 @@ class Term_Object extends Objects implements Easy_Language_Interface {
 	 * @return void
 	 */
 	public function remove_changed_marker( int|string $language_code ): void {
+		// get the object ID.
+		$object_id = $this->get_id();
+
+		// bail if no ID is given.
+		if ( $object_id <= 0 ) {
+			return;
+		}
+
 		if ( false === $this->is_simplifiable() ) {
 			return;
 		}
 
 		// delete marker.
-		delete_term_meta( $this->get_id(), 'easy_language_' . $language_code . '_changed' );
+		delete_term_meta( $object_id, 'easy_language_' . $language_code . '_changed' );
 	}
 
 	/**
@@ -288,20 +296,28 @@ class Term_Object extends Objects implements Easy_Language_Interface {
 	 * @return void
 	 */
 	public function add_language( string $target_language ): void {
+		// get the object ID.
+		$object_id = $this->get_id();
+
+		// bail if no ID is given.
+		if ( $object_id <= 0 ) {
+			return;
+		}
+
 		// only for a translatable object.
 		if ( false === $this->is_simplifiable() ) {
-			delete_term_meta( $this->get_id(), 'easy_language_simplified_in' );
+			delete_term_meta( $object_id, 'easy_language_simplified_in' );
 			return;
 		}
 
 		// get actual value.
-		$value = get_term_meta( $this->get_id(), 'easy_language_simplified_in', true );
+		$value = get_term_meta( $object_id, 'easy_language_simplified_in', true );
 		if ( false === str_contains( $value, ',' . $target_language . ',' ) ) {
 			$value .= ',' . $target_language . ',';
 		}
 
 		// add new language to the list.
-		update_term_meta( $this->get_id(), 'easy_language_simplified_in', $value );
+		update_term_meta( $object_id, 'easy_language_simplified_in', $value );
 	}
 
 	/**
@@ -312,20 +328,28 @@ class Term_Object extends Objects implements Easy_Language_Interface {
 	 * @return void
 	 */
 	public function remove_language( string $target_language ): void {
+		// get the object ID.
+		$object_id = $this->get_id();
+
+		// bail if no ID is given.
+		if ( $object_id <= 0 ) {
+			return;
+		}
+
 		// only for simplifiable object.
 		if ( false === $this->is_simplifiable() ) {
 			return;
 		}
 
 		// get actual value.
-		$value = get_term_meta( $this->get_id(), 'easy_language_simplified_in', true );
+		$value = get_term_meta( $object_id, 'easy_language_simplified_in', true );
 
 		// remove language from a list.
 		$value = str_replace( ',' . $target_language . ',', '', $value );
 		if ( empty( $value ) ) {
-			delete_term_meta( $this->get_id(), 'easy_language_simplified_in' );
+			delete_term_meta( $object_id, 'easy_language_simplified_in' );
 		} else {
-			update_term_meta( $this->get_id(), 'easy_language_simplified_in', $value );
+			update_term_meta( $object_id, 'easy_language_simplified_in', $value );
 		}
 	}
 

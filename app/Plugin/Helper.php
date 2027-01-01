@@ -378,12 +378,12 @@ class Helper {
 		$attachment = new WP_Query( $query );
 
 		// bail on no results.
-		if ( 0 === $attachment->post_count ) {
+		if ( empty( $attachment->posts ) ) {
 			return false;
 		}
 
 		// get first result.
-		$post = $attachment->posts[0];
+		$post = $attachment->posts[0] ?? null;
 
 		// bail if the attachment is not "WP_Post".
 		if ( ! $post instanceof WP_Post ) {
@@ -419,12 +419,12 @@ class Helper {
 		$attachment = new WP_Query( $query );
 
 		// bail on no results.
-		if ( 0 === $attachment->post_count ) {
+		if ( empty( $attachment->posts ) ) {
 			return false;
 		}
 
 		// get first result.
-		$post = $attachment->posts[0];
+		$post = $attachment->posts[0] ?? null;
 
 		// bail if the attachment is not "WP_Post".
 		if ( ! $post instanceof WP_Post ) {

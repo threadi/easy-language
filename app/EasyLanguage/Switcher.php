@@ -1897,6 +1897,11 @@ class Switcher {
 	 * @noinspection PhpUnusedParameterInspection
 	 */
 	public function save_menu_options( int $menu_id, int $item_id ): void {
+		// bail if no ID is given.
+		if ( $item_id <= 0 ) {
+			return;
+		}
+
 		// bail on save via ajax.
 		if ( wp_doing_ajax() ) {
 			return;
@@ -2090,7 +2095,7 @@ class Switcher {
 					'do_not_use_easy_language_filter' => '1',
 				)
 			);
-			foreach ( $query->posts as $post ) {
+			foreach ( $query->posts ?? array() as $post ) {
 				if ( $post instanceof WP_Post ) {
 					$results[] = $this->get_object_label( 'post:' . $post->ID );
 				}

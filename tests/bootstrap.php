@@ -48,3 +48,7 @@ tests_add_filter( 'muplugins_loaded', '_manually_load_plugin' );
 
 // Start up the WP testing environment.
 require "{$_tests_dir}/includes/bootstrap.php";
+
+// Initialize the plugin before the first test class runs: since WordPress 7.2 the test environment resets
+// the options after each test class to the state before the first one, so they must already exist then.
+\easyLanguage\Tests\easyLanguageTests::prepare_plugin();
