@@ -28,8 +28,8 @@
     "test:e2e": "playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "1.64.1",
-    "@wordpress/scripts": "^37.1",
+    "@playwright/test": "1.66.1",
+    "@wordpress/scripts": "^38.0",
     "@wp-playground/cli": "^3.1.62",
     "concurrently": "^10.0.6"
   },
