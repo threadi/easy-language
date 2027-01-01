@@ -277,7 +277,10 @@ class Helper extends easyLanguageTests {
 	public function test_get_icon_img_for_language_code(): void {
 		// from the cached list.
 		update_option( 'easy_language_icons', array( 'xx_EL' => '<img src="cached.png" alt="">' ) );
-		$this->assertSame( ' <img src="cached.png" alt="">', Plugin_Helper::get_icon_img_for_language_code( 'xx_EL' ) );
+		$img = Plugin_Helper::get_icon_img_for_language_code( 'xx_EL' );
+		$this->assertStringStartsWith( ' <img ', $img );
+		// compare the HTML independent of the order of the attributes, as wp_kses() changes it since WordPress 7.2.
+		$this->assertEqualHTML( '<img src="cached.png" alt="">', trim( $img ) );
 
 		// from the media library.
 		$this->create_icon( array( 'xx_LS' => 1 ), 'icon-leicht' );

@@ -187,12 +187,12 @@ class Language_Icon {
 			$result = new \WP_Query( $query );
 
 			// bail on no results.
-			if ( 0 === $result->post_count ) {
+			if ( empty( $result->posts ) ) {
 				continue;
 			}
 
 			// return the first result.
-			$post = $result->posts[0];
+			$post = $result->posts[0] ?? null;
 			if ( $post instanceof WP_Post ) {
 				return $post;
 			}

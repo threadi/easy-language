@@ -210,7 +210,7 @@ class Uninstall {
 			'fields'         => 'ids',
 		);
 		$attachments_with_language_marker = new WP_Query( $query );
-		foreach ( $attachments_with_language_marker->posts as $attachment_id ) {
+		foreach ( $attachments_with_language_marker->posts ?? array() as $attachment_id ) {
 			wp_delete_attachment( absint( $attachment_id ) );
 		}
 
@@ -229,8 +229,17 @@ class Uninstall {
 			'fields'         => 'ids',
 		);
 		$attachments_with_language_marker = new WP_Query( $query );
-		foreach ( $attachments_with_language_marker->posts as $attachment_id ) {
-			delete_post_meta( absint( $attachment_id ), 'easy_language_code' );
+		foreach ( $attachments_with_language_marker->posts ?? array() as $attachment_id ) {
+			// get its int value.
+			$attachment_id = absint( $attachment_id );
+
+			// bail if no ID is given.
+			if ( 0 === $attachment_id ) {
+				continue;
+			}
+
+			// delete the marker.
+			delete_post_meta( $attachment_id, 'easy_language_code' );
 		}
 
 		/**

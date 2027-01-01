@@ -1,6 +1,12 @@
 # Changelog
 
-## [Unreleased]
+## [4.0.2] - 01.01.2027
+
+### Changed
+
+- Updated dependencies
+
+## [4.0.1] - 21.11.2026
 
 ### Changed
 

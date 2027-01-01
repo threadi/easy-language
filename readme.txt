@@ -156,7 +156,6 @@ Major update: language switchers created before 4.0.0 run in compatibility mode.
 == Changelog ==
 
 = @@VersionNumber@@ =
-- Set compatibility for WordPress 7.2
 - Updated dependencies
 
 [full changelog](https://github.com/threadi/easy-language/blob/master/changelog.md)

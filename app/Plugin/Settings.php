@@ -663,6 +663,11 @@ class Settings {
 
 			// loop through the object and change their to its previous state.
 			foreach ( $post_type_objects as $post_type_object_id ) {
+				// bail if no ID is given.
+				if ( $post_type_object_id <= 0 ) {
+					continue;
+				}
+
 				// get the previous state.
 				$new_post_state = get_post_meta( $post_type_object_id, 'easy_language_simplification_state_changed_from', true );
 

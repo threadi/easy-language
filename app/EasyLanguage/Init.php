@@ -957,6 +957,11 @@ class Init extends Base implements ThirdPartySupport_Base {
 				// get its int value.
 				$post_id = absint( $post_id );
 
+				// bail if no ID is given.
+				if ( 0 === $post_id ) {
+					continue;
+				}
+
 				// get state this post hav before.
 				$post_state = get_post_meta( $post_id, 'easy_language_simplification_state_changed_from', true );
 
@@ -1167,7 +1172,16 @@ class Init extends Base implements ThirdPartySupport_Base {
 		);
 		$results = new WP_Query( $query );
 		foreach ( $results->get_posts() as $post_id ) {
-			delete_post_meta( absint( $post_id ), 'easy_language_text_language' );
+			// get its int value.
+			$post_id = absint( $post_id );
+
+			// bail if no ID is given.
+			if ( 0 === $post_id ) {
+				continue;
+			}
+
+			// remove the marker.
+			delete_post_meta( $post_id, 'easy_language_text_language' );
 		}
 
 		// remove custom transients which are not set via Transient-object.

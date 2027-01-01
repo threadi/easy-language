@@ -125,12 +125,12 @@ class Post_Object extends Objects implements Easy_Language_Interface {
 		$result = new WP_Query( $query );
 
 		// bail if no simplification could be found.
-		if ( 0 === $result->post_count ) {
+		if ( empty( $result->posts ) ) {
 			return 0;
 		}
 
 		// return the newest not trashed simplification (e.g. if a trashed copy has been restored after a new one has been created).
-		return absint( $result->posts[0] );
+		return absint( $result->posts[0] ?? 0 );
 	}
 
 	/**
@@ -224,15 +224,7 @@ class Post_Object extends Objects implements Easy_Language_Interface {
 	 */
 	public function get_title(): string {
 		// get the raw title (without texturize, entities or "Private:"/"Protected:" prefixes, as it is saved as text and written back).
-		$title = get_post_field( 'post_title', $this->get_id(), 'raw' );
-
-		// bail if the title is not a string.
-		if ( ! is_string( $title ) ) {
-			return '';
-		}
-
-		// return the title.
-		return $title;
+		return get_post_field( 'post_title', $this->get_id(), 'raw' );
 	}
 
 	/**
@@ -241,16 +233,8 @@ class Post_Object extends Objects implements Easy_Language_Interface {
 	 * @return string
 	 */
 	public function get_content(): string {
-		// get the content.
-		$content = get_post_field( 'post_content', $this->get_id() );
-
-		// bail if the content is not a string.
-		if ( ! is_string( $content ) ) {
-			return '';
-		}
-
 		// return the content.
-		return $content;
+		return get_post_field( 'post_content', $this->get_id() );
 	}
 
 	/**
@@ -329,12 +313,20 @@ class Post_Object extends Objects implements Easy_Language_Interface {
 	 * @return void
 	 */
 	public function remove_changed_marker( string $language_code ): void {
+		// get the object ID.
+		$object_id = $this->get_id();
+
+		// bail if no ID is given.
+		if ( $object_id <= 0 ) {
+			return;
+		}
+
 		if ( false === $this->is_simplifiable() ) {
 			return;
 		}
 
 		// delete marker.
-		delete_post_meta( $this->get_id(), 'easy_language_' . $language_code . '_changed' );
+		delete_post_meta( $object_id, 'easy_language_' . $language_code . '_changed' );
 	}
 
 	/**
@@ -345,20 +337,28 @@ class Post_Object extends Objects implements Easy_Language_Interface {
 	 * @return void
 	 */
 	public function add_language( string $target_language ): void {
+		// get the object ID.
+		$object_id = $this->get_id();
+
+		// bail if no ID is given.
+		if ( $object_id <= 0 ) {
+			return;
+		}
+
 		// only for simplifiable object.
 		if ( false === $this->is_simplifiable() ) {
-			delete_post_meta( $this->get_id(), 'easy_language_simplified_in' );
+			delete_post_meta( $object_id, 'easy_language_simplified_in' );
 			return;
 		}
 
 		// get actual value.
-		$value = get_post_meta( $this->get_id(), 'easy_language_simplified_in', true );
+		$value = get_post_meta( $object_id, 'easy_language_simplified_in', true );
 		if ( false === str_contains( $value, ',' . $target_language . ',' ) ) {
 			$value .= ',' . $target_language . ',';
 		}
 
 		// add new language to the list.
-		update_post_meta( $this->get_id(), 'easy_language_simplified_in', $value );
+		update_post_meta( $object_id, 'easy_language_simplified_in', $value );
 	}
 
 	/**
@@ -369,20 +369,28 @@ class Post_Object extends Objects implements Easy_Language_Interface {
 	 * @return void
 	 */
 	public function remove_language( string $target_language ): void {
+		// get the object ID.
+		$object_id = $this->get_id();
+
+		// bail if no ID is given.
+		if ( $object_id <= 0 ) {
+			return;
+		}
+
 		// only for simplifiable object.
 		if ( false === $this->is_simplifiable() ) {
 			return;
 		}
 
 		// get actual value.
-		$value = get_post_meta( $this->get_id(), 'easy_language_simplified_in', true );
+		$value = get_post_meta( $object_id, 'easy_language_simplified_in', true );
 
 		// remove language from the list.
 		$value = str_replace( ',' . $target_language . ',', '', $value );
 		if ( empty( $value ) ) {
-			delete_post_meta( $this->get_id(), 'easy_language_simplified_in' );
+			delete_post_meta( $object_id, 'easy_language_simplified_in' );
 		} else {
-			update_post_meta( $this->get_id(), 'easy_language_simplified_in', $value );
+			update_post_meta( $object_id, 'easy_language_simplified_in', $value );
 		}
 	}
 

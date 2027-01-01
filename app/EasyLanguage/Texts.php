@@ -282,8 +282,9 @@ class Texts {
 			}
 
 			// clean up the language marker on the original post if it does not have any simplification.
-			if ( false === $original_post->has_simplifications() ) {
-				delete_post_meta( $original_post->get_id(), 'easy_language_text_language' );
+			$original_post_id = $original_post->get_id();
+			if ( $original_post_id > 0 && false === $original_post->has_simplifications() ) {
+				delete_post_meta( $original_post_id, 'easy_language_text_language' );
 			}
 
 			// delete the text-entries of the deleted object.
@@ -310,6 +311,11 @@ class Texts {
 	 * @return void
 	 */
 	public function pre_delete_term_object( int $term_id, string $taxonomy ): void {
+		// bail if no taxonomy is given.
+		if ( '' === $taxonomy ) {
+			return;
+		}
+
 		// get term-object.
 		$term_object = new Term_Object( $term_id, $taxonomy );
 
