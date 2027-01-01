@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a4e85e488db3dbd3753e5b8909d7a504",
+    "content-hash": "b3296e81d47e61d7b2bb07df727845c7",
     "packages": [
         {
             "name": "gettext/gettext",
